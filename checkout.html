@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout dan struk pemesanan produk kosmetik LUMIÈRE LABS.">
+  <title>Checkout & Resi — LUMIERE LABS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="top-ticker">
+    PASTIKAN DATA PENERIMA DAN ALAMAT PENGIRIMAN SUDAH BENAR SEBELUM KONFIRMASI
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">LUMIÈRE<span>LABS</span></a>
+      <nav aria-label="Menu Utama">
+        <ul class="menu-list">
+          <li><a href="index.html">01. Beranda & Diagnosa</a></li>
+          <li><a href="produk.html">02. Etalase Produk</a></li>
+          <li><a href="checkout.html" class="active" aria-current="page">03. Checkout (<span id="nav-cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container checkout-page">
+    <div class="checkout-grid">
+      <!-- Kolom Kiri: Form Data Pelanggan & Pengiriman -->
+      <section class="form-panel" aria-labelledby="form-title">
+        <span class="mono-tag">LANGKAH AKHIR // PEMESANAN</span>
+        <h1 id="form-title">Formulir Pengiriman Pesanan</h1>
+        <p class="subtitle">Lengkapi identitas penerima untuk memproses pesanan kosmetikmu.</p>
+
+        <form id="order-form" novalidate>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="buyer-name">Nama Lengkap Penerima *</label>
+              <input type="text" id="buyer-name" placeholder="Masukkan nama lengkap" autocomplete="name" aria-describedby="err-name">
+              <span class="field-error" id="err-name"></span>
+            </div>
+            <div class="field-group">
+              <label for="buyer-phone">Nomor WhatsApp Aktif *</label>
+              <input type="tel" id="buyer-phone" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" aria-describedby="err-phone">
+              <span class="field-error" id="err-phone"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="courier-select">Layanan Ekspedisi *</label>
+              <select id="courier-select" aria-describedby="err-courier">
+                <option value="">-- Pilih Ekspedisi --</option>
+                <option value="JNE Regular">JNE Regular (Estimasi 2-3 Hari)</option>
+                <option value="J&T Express">J&T Express (Estimasi 1-2 Hari)</option>
+                <option value="Instant Courier">GoSend / Grab Instant (Hari Ini)</option>
+              </select>
+              <span class="field-error" id="err-courier"></span>
+            </div>
+            <div class="field-group">
+              <label for="payment-select">Metode Pembayaran *</label>
+              <select id="payment-select" aria-describedby="err-payment">
+                <option value="">-- Pilih Pembayaran --</option>
+                <option value="QRIS Instan">QRIS Instan (Semua E-Wallet)</option>
+                <option value="Virtual Account BCA">Transfer Virtual Account BCA</option>
+                <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+              </select>
+              <span class="field-error" id="err-payment"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="buyer-address">Alamat Lengkap Tujuan *</label>
+            <textarea id="buyer-address" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota..." autocomplete="street-address" aria-describedby="err-address"></textarea>
+            <span class="field-error" id="err-address"></span>
+          </div>
+
+          <button type="submit" id="submit-order-btn" class="btn-solid btn-full">Konfirmasi & Terbitkan Struk Pesanan</button>
+        </form>
+      </section>
+
+      <!-- Kolom Kanan: Rincian Keranjang & Kode Voucher -->
+      <aside class="summary-panel" aria-labelledby="summary-title">
+        <span class="mono-tag">RINGKASAN PESANAN</span>
+        <h2 id="summary-title">Daftar Item Dipilih</h2>
+
+        <div id="checkout-item-list" class="checkout-items"></div>
+
+        <div class="promo-box">
+          <label for="promo-input" class="mono-tag">KODE VOUCHER (COBA: GLOW20)</label>
+          <div class="promo-input-row">
+            <input type="text" id="promo-input" placeholder="Masukkan kode promo" autocomplete="off">
+            <button type="button" id="apply-promo-btn" class="btn-ghost">Pakai</button>
+          </div>
+          <small id="promo-feedback" class="promo-msg" aria-live="polite"></small>
+        </div>
+
+        <div class="bill-lines">
+          <div class="bill-row">
+            <span>Subtotal Produk</span>
+            <span id="bill-subtotal">Rp 0</span>
+          </div>
+          <div class="bill-row">
+            <span>Ongkos Kirim</span>
+            <span id="bill-shipping">Rp 0</span>
+          </div>
+          <div class="bill-row discount-row">
+            <span>Potongan Voucher</span>
+            <span id="bill-discount">- Rp 0</span>
+          </div>
+          <div class="bill-row grand-total">
+            <span>Total Tagihan</span>
+            <span id="bill-total">Rp 0</span>
+          </div>
+        </div>
+        <small id="shipping-hint" class="hint-msg"></small>
+      </aside>
+    </div>
+
+    <!-- Struk / Resi Transaksi Tersimpan -->
+    <section id="receipts-section" class="receipts-section" aria-labelledby="receipts-title">
+      <div class="receipts-header">
+        <div>
+          <span class="mono-tag">ARSIP TRANSAKSI LOKAL</span>
+          <h2 id="receipts-title">Struk Pemesanan Terakhir</h2>
+        </div>
+        <button type="button" id="reset-receipts-btn" class="btn-ghost">Bersihkan Arsip</button>
+      </div>
+      <div id="receipts-container" class="receipts-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-tag">LUMIERE LABS © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

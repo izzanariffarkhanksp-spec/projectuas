@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Etalase produk kosmetik dan skincare LUMIÈRE LABS: serum, cleanser, complexion, dan tabir surya.">
+  <title>Etalase Produk — LUMIERE LABS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="top-ticker">
+    GUNAKAN KODE PROMO "GLOW20" DI HALAMAN CHECKOUT UNTUK POTONGAN RP 20.000
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">LUMIÈRE<span>LABS</span></a>
+      <nav aria-label="Menu Utama">
+        <ul class="menu-list">
+          <li><a href="index.html">01. Beranda & Diagnosa</a></li>
+          <li><a href="produk.html" class="active" aria-current="page">02. Etalase Produk</a></li>
+          <li><a href="checkout.html">03. Checkout (<span id="nav-cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="open-drawer-btn" class="cart-trigger-btn" aria-controls="cart-drawer">
+        Tas Belanja [<span id="drawer-badge">0</span>]
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container catalog-layout">
+    <!-- Sidebar: Filter & Pencarian -->
+    <aside class="catalog-sidebar" aria-label="Filter produk">
+      <div class="sidebar-block">
+        <label for="catalog-search" class="mono-tag">CARI FORMULA</label>
+        <input type="search" id="catalog-search" placeholder="Ketik nama produk..." autocomplete="off">
+      </div>
+
+      <div class="sidebar-block">
+        <span class="mono-tag">KATEGORI SEDIAAN</span>
+        <ul class="category-list">
+          <li><button type="button" id="cat-all" class="cat-filter active" data-cat="Semua" aria-pressed="true">Semua Sediaan</button></li>
+          <li><button type="button" class="cat-filter" data-cat="Serum & Treatment" aria-pressed="false">Serum & Treatment</button></li>
+          <li><button type="button" class="cat-filter" data-cat="Cleanser & Toner" aria-pressed="false">Cleanser & Toner</button></li>
+          <li><button type="button" class="cat-filter" data-cat="Complexion & Lip" aria-pressed="false">Complexion & Lip</button></li>
+          <li><button type="button" class="cat-filter" data-cat="UV Protection" aria-pressed="false">UV Protection</button></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-block">
+        <label for="sort-price" class="mono-tag">URUTKAN HARGA</label>
+        <select id="sort-price">
+          <option value="default">Urutan Standar</option>
+          <option value="low-high">Harga: Terendah ke Tertinggi</option>
+          <option value="high-low">Harga: Tertinggi ke Terendah</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Konten: Daftar Produk -->
+    <section class="catalog-main" aria-labelledby="catalog-title">
+      <div class="catalog-topbar">
+        <h1 id="catalog-title">Etalase Kosmetik & Perawatan</h1>
+        <span id="product-count-label" class="mono-tag" aria-live="polite">MENAMPILKAN 6 PRODUK</span>
+      </div>
+
+      <div id="apothecary-grid" class="apothecary-grid"></div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">TAS BELANJA</span>
+        <h3 id="drawer-title">Ringkasan Item</h3>
+      </div>
+      <button type="button" id="close-drawer-btn" class="close-btn" aria-label="Tutup keranjang">&times;</button>
+    </div>
+
+    <div id="drawer-items" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="drawer-subtotal">
+        <span>Subtotal Sementara</span>
+        <strong id="drawer-total-price">Rp 0</strong>
+      </div>
+      <a href="checkout.html" id="drawer-checkout-link" class="btn-solid btn-full">Lanjut ke Pembayaran &rarr;</a>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-tag">LUMIERE LABS © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>

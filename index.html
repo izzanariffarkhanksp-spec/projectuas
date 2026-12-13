@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LUMIERE LABS - toko kosmetik dan skincare online dengan rekomendasi sesuai jenis kulit.">
+  <title>Beranda & Diagnosa — LUMIERE LABS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="top-ticker">
+    GRATIS ONGKIR UNTUK BELANJA MULAI RP 250.000 // KODE PROMO: GLOW20
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">LUMIERE<span>LABS</span></a>
+      <nav aria-label="Menu Utama">
+        <ul class="menu-list">
+          <li><a href="index.html" class="active" aria-current="page">01. Beranda & Diagnosa</a></li>
+          <li><a href="produk.html">02. Etalase Produk</a></li>
+          <li><a href="checkout.html">03. Checkout (<span id="nav-cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="container editorial-hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <span class="mono-tag">KOSMETIK ONLINE</span>
+        <h1 id="hero-title">Perawatan kulit berbasis bahan aktif yang jelas.</h1>
+        <p class="lead">
+          Temukan serum, pembersih, tabir surya, dan produk kosmetik pilihan yang disesuaikan
+          dengan jenis kulitmu. Pilih diagnosa kulit, lihat rekomendasi formula, lalu pesan langsung.
+        </p>
+        <div class="cta-row">
+          <a href="produk.html" class="btn-solid">Jelajahi Etalase</a>
+          <a href="#skin-finder" class="btn-ghost">Mulai Diagnosa Kulit</a>
+        </div>
+      </div>
+      <figure class="hero-right">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80"
+             alt="Produk kosmetik dan skincare LUMIÈRE LABS" width="900" height="600">
+        <figcaption class="img-caption mono-tag">KOLEKSI SKINCARE &amp; COMPLEXION</figcaption>
+      </figure>
+    </section>
+
+    <section class="pillars-bar" aria-label="Keunggulan toko">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <span class="mono-tag">PILAR 01</span>
+          <h3>Bahan Aktif Jelas</h3>
+          <p>Setiap produk menampilkan kandungan utama dan manfaatnya secara terbuka.</p>
+        </div>
+        <div class="pillar-item">
+          <span class="mono-tag">PILAR 02</span>
+          <h3>Sesuai Jenis Kulit</h3>
+          <p>Rekomendasi formula untuk kulit berminyak, kering, kusam, dan sensitif.</p>
+        </div>
+        <div class="pillar-item">
+          <span class="mono-tag">PILAR 03</span>
+          <h3>Gratis Ongkir</h3>
+          <p>Belanja mulai Rp 250.000 bebas ongkos kirim ke seluruh Indonesia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finder-section container" id="skin-finder" aria-labelledby="finder-title">
+      <div class="finder-box">
+        <div class="finder-header">
+          <span class="mono-tag">DIAGNOSA CEPAT</span>
+          <h2 id="finder-title">Apa jenis kulitmu?</h2>
+          <p>Pilih salah satu untuk melihat formula yang paling cocok.</p>
+        </div>
+
+        <div class="skin-options" role="group" aria-label="Pilih jenis kulit">
+          <button type="button" class="skin-btn" data-skin="Berminyak" aria-pressed="false">Berminyak &amp; Berjerawat</button>
+          <button type="button" class="skin-btn" data-skin="Kering" aria-pressed="false">Kering &amp; Mengelupas</button>
+          <button type="button" class="skin-btn" data-skin="Kusam" aria-pressed="false">Kusam &amp; Bernoda</button>
+          <button type="button" class="skin-btn" data-skin="Sensitif" aria-pressed="false">Sensitif &amp; Mudah Iritasi</button>
+        </div>
+
+        <div id="skin-result-panel" class="skin-result" style="display:none;" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-tag">LUMIERE LABS © 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>
